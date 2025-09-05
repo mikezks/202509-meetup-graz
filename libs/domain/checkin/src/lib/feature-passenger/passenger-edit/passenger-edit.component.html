@@ -42,6 +42,11 @@
         <input id="status" [control]="editForm.passengerStatus" class="form-control" />
       </div>
       @for (error of editForm.passengerStatus().errors(); track error.kind) {
+        @if (error.kind === 'required') {
+          <div class="alert alert-danger">
+            This field is mandatory.
+          </div>
+        }
         @if (error.kind === 'passengerStatus') {
           <div class="alert alert-danger">
             The Passenger Status is incorrect. Don't mess it up again - at least once!
@@ -58,6 +63,15 @@
       >
         Save
       </button>
+      <button
+        (click)="submit()"
+        [disabled]="!editForm().valid()"
+        class="btn btn-default"
+      >
+        Submit
+      </button>
     </div>
+
+    <p>Currently submitting: {{ isSubmitting() }}</p>
   </div>
 </div>
